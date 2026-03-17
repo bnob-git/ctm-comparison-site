@@ -5,6 +5,7 @@ import com.compare.domain.QuoteResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
@@ -32,32 +33,41 @@ public abstract class AbstractRankingService implements RankingService {
         double ratingRange = maxRating - minRating;
         if (ratingRange == 0) ratingRange = 1;
 
+        List<QuoteResult> scored = new ArrayList<>();
         for (QuoteResult r : results) {
             double normalizedPrice = 1.0 - (r.getAnnualPrice() - minPrice) / priceRange;
             double normalizedRating = (r.getRating() - minRating) / ratingRange;
             double featureScore = calculateFeatureScore(r.getFeatures());
 
             double score = calculateScore(normalizedPrice, normalizedRating, featureScore, r);
-            r.setScore(Math.round(score * 1000.0) / 1000.0);
+            scored.add(r.withScore(Math.round(score * 1000.0) / 1000.0));
         }
 
-        results.sort(Comparator.comparingDouble(QuoteResult::getScore).reversed());
+        scored.sort(Comparator.comparingDouble(QuoteResult::getScore).reversed());
 
         // Mark best price
-        QuoteResult cheapest = results.stream()
-                .min(Comparator.comparingDouble(QuoteResult::getAnnualPrice))
-                .orElse(null);
-        if (cheapest != null) cheapest.setIsBestPrice(true);
+        int cheapestIdx = -1;
+        double minAnnualPrice = Double.MAX_VALUE;
+        for (int i = 0; i < scored.size(); i++) {
+            if (scored.get(i).getAnnualPrice() < minAnnualPrice) {
+                minAnnualPrice = scored.get(i).getAnnualPrice();
+                cheapestIdx = i;
+            }
+        }
+        if (cheapestIdx >= 0) {
+            scored.set(cheapestIdx, scored.get(cheapestIdx).withIsBestPrice(true));
+        }
 
         // Mark recommended
-        if (!results.isEmpty()) results.get(0).setIsRecommended(true);
+        scored.set(0, scored.get(0).withIsRecommended(true));
 
+        String cheapestName = cheapestIdx >= 0 ? scored.get(cheapestIdx).getProviderName() : "none";
         log.info("Ranked {} results. Best price: {}, Recommended: {}",
-                results.size(),
-                cheapest != null ? cheapest.getProviderName() : "none",
-                results.get(0).getProviderName());
+                scored.size(),
+                cheapestName,
+                scored.get(0).getProviderName());
 
-        return results;
+        return scored;
     }
 
     protected abstract double calculateScore(double normalizedPrice, double normalizedRating,

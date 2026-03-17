@@ -14,13 +14,7 @@ class QuoteMapperTest {
 
     @Test
     void toQuoteRequest_mapsAllFields() {
-        QuoteRequestDto dto = new QuoteRequestDto();
-        dto.setDriverAge(30);
-        dto.setCarValue(15000);
-        dto.setPostcode("SW1A 1AA");
-        dto.setAnnualMileage(10000);
-        dto.setClaimsInLastFiveYears(1);
-        dto.setCoverLevel("comprehensive");
+        QuoteRequestDto dto = new QuoteRequestDto(30, 15000, "SW1A 1AA", 10000, 1, "comprehensive");
 
         QuoteRequest request = mapper.toQuoteRequest(dto);
 
@@ -34,49 +28,34 @@ class QuoteMapperTest {
 
     @Test
     void toItemDto_mapsAllFields() {
-        QuoteResult r = new QuoteResult();
-        r.setProviderId(1L);
-        r.setProviderName("TestProvider");
-        r.setMonthlyPrice(43.75);
-        r.setAnnualPrice(500.0);
-        r.setRating(4.5);
-        r.setFeatures("Feature1");
-        r.setExclusions("Excl1");
-        r.setCoverLevel("comprehensive");
-        r.setScore(0.85);
-        r.setIsBestPrice(true);
-        r.setIsRecommended(false);
-        r.setProviderLatitude(51.5);
-        r.setProviderLongitude(-0.1);
+        QuoteResult r = new QuoteResult(1L, "TestProvider", 43.75, 500.0, 4.5,
+                "Feature1", "Excl1", "comprehensive", 0.85, true, false, 51.5, -0.1);
 
         QuoteResultDto.QuoteItemDto item = mapper.toItemDto(r);
 
-        assertEquals(1L, item.getProviderId());
-        assertEquals("TestProvider", item.getProviderName());
-        assertEquals(43.75, item.getMonthlyPrice());
-        assertEquals(500.0, item.getAnnualPrice());
-        assertEquals(4.5, item.getRating());
-        assertEquals("Feature1", item.getFeatures());
-        assertEquals("Excl1", item.getExclusions());
-        assertEquals("comprehensive", item.getCoverLevel());
-        assertEquals(0.85, item.getScore());
-        assertTrue(item.isBestPrice());
-        assertFalse(item.isRecommended());
-        assertEquals(51.5, item.getLatitude());
-        assertEquals(-0.1, item.getLongitude());
+        assertEquals(1L, item.providerId());
+        assertEquals("TestProvider", item.providerName());
+        assertEquals(43.75, item.monthlyPrice());
+        assertEquals(500.0, item.annualPrice());
+        assertEquals(4.5, item.rating());
+        assertEquals("Feature1", item.features());
+        assertEquals("Excl1", item.exclusions());
+        assertEquals("comprehensive", item.coverLevel());
+        assertEquals(0.85, item.score());
+        assertTrue(item.bestPrice());
+        assertFalse(item.recommended());
+        assertEquals(51.5, item.latitude());
+        assertEquals(-0.1, item.longitude());
     }
 
     @Test
     void toItemDto_handlesNullLatLng() {
-        QuoteResult r = new QuoteResult();
-        r.setProviderId(2L);
-        r.setProviderName("NoCoords");
-        r.setProviderLatitude(null);
-        r.setProviderLongitude(null);
+        QuoteResult r = new QuoteResult(2L, "NoCoords", 0, 0, 0,
+                null, null, null, null, null);
 
         QuoteResultDto.QuoteItemDto item = mapper.toItemDto(r);
 
-        assertNull(item.getLatitude());
-        assertNull(item.getLongitude());
+        assertNull(item.latitude());
+        assertNull(item.longitude());
     }
 }

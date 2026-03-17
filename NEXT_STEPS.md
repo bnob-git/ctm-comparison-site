@@ -1,18 +1,13 @@
 # Next Steps — Upgrade & Migration Path
 
-## 1. Java Version Upgrades
+## ~~1. Java Version Upgrades~~ — DONE
 
-### Current: Java 17 + Spring Boot 3.2
-- **Java 21 upgrade:** Switch `<java.version>` to 21 in `pom.xml`. Benefit: virtual threads, pattern matching, record patterns.
-- **Spring Boot 3.3+:** Update parent version. Check for deprecations in `application.yml`.
-- **Records for DTOs:** Replace `QuoteRequestDto`, `QuoteResultDto`, and `QuoteResult` with Java records to eliminate boilerplate.
-
-### Steps
-1. Update `pom.xml` → `<java.version>21</java.version>`
-2. Update Spring Boot parent to latest 3.x
-3. Run `./mvnw test` to verify compatibility
-4. Convert DTOs to records incrementally
-5. Enable virtual threads: `spring.threads.virtual.enabled=true`
+### ~~Current: Java 17 + Spring Boot 3.2~~ → Upgraded to Java 21 + Spring Boot 3.3.5
+- ~~**Java 21 upgrade:** Switch `<java.version>` to 21 in `pom.xml`.~~ Done.
+- ~~**Spring Boot 3.3+:** Update parent version.~~ Updated to 3.3.5.
+- ~~**Records for DTOs:** Replace `QuoteRequestDto`, `QuoteResultDto`, and `QuoteResult` with Java records.~~ Done. Also converted `QuoteRequest` to a record.
+- **Virtual threads:** Enabled via `spring.threads.virtual.enabled=true`.
+- **springdoc-openapi:** Updated from 2.3.0 to 2.6.0.
 
 ## 2. Frontend Migration to TypeScript/React
 
