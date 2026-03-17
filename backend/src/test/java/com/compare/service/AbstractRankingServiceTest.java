@@ -71,14 +71,7 @@ class AbstractRankingServiceTest {
     }
 
     private QuoteResult createResult(Long id, String name, double price, double rating, String features) {
-        QuoteResult r = new QuoteResult();
-        r.setProviderId(id);
-        r.setProviderName(name);
-        r.setAnnualPrice(price);
-        r.setMonthlyPrice(price / 12.0);
-        r.setRating(rating);
-        r.setFeatures(features);
-        r.setCoverLevel("comprehensive");
-        return r;
+        return new QuoteResult(id, name, price / 12.0, price, rating, features, null,
+                "comprehensive", null, null);
     }
 }

@@ -27,20 +27,20 @@ public class QuoteMapper {
         if (result == null) {
             return null;
         }
-        QuoteResultDto.QuoteItemDto item = new QuoteResultDto.QuoteItemDto();
-        item.setProviderId(result.getProviderId());
-        item.setProviderName(result.getProviderName());
-        item.setMonthlyPrice(result.getMonthlyPrice());
-        item.setAnnualPrice(result.getAnnualPrice());
-        item.setRating(result.getRating());
-        item.setFeatures(result.getFeatures());
-        item.setExclusions(result.getExclusions());
-        item.setCoverLevel(result.getCoverLevel());
-        item.setScore(result.getScore());
-        item.setBestPrice(result.getIsBestPrice());
-        item.setRecommended(result.getIsRecommended());
-        item.setLatitude(result.getProviderLatitude());
-        item.setLongitude(result.getProviderLongitude());
-        return item;
+        return new QuoteResultDto.QuoteItemDto(
+                result.getProviderId(),
+                result.getProviderName(),
+                result.getMonthlyPrice(),
+                result.getAnnualPrice(),
+                result.getRating(),
+                result.getFeatures(),
+                result.getExclusions(),
+                result.getCoverLevel(),
+                result.getScore(),
+                result.getIsBestPrice(),
+                result.getIsRecommended(),
+                result.getProviderLatitude(),
+                result.getProviderLongitude()
+        );
     }
 }

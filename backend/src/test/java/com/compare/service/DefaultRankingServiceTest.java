@@ -76,12 +76,8 @@ class DefaultRankingServiceTest {
 
     @Test
     void shouldHandleSingleResult() {
-        QuoteResult result = new QuoteResult();
-        result.setProviderId(1L);
-        result.setProviderName("Solo");
-        result.setAnnualPrice(500);
-        result.setRating(4.0);
-        result.setFeatures("Feature1,Feature2");
+        QuoteResult result = new QuoteResult(1L, "Solo", 0, 500, 4.0,
+                "Feature1,Feature2", null, null, null, null);
 
         List<QuoteResult> ranked = rankingService.rank(new ArrayList<>(List.of(result)));
 
@@ -93,32 +89,14 @@ class DefaultRankingServiceTest {
     private List<QuoteResult> createSampleResults() {
         List<QuoteResult> results = new ArrayList<>();
 
-        QuoteResult r1 = new QuoteResult();
-        r1.setProviderId(1L);
-        r1.setProviderName("CheapCo");
-        r1.setAnnualPrice(400);
-        r1.setMonthlyPrice(35);
-        r1.setRating(3.5);
-        r1.setFeatures("Feature1,Feature2");
-        results.add(r1);
+        results.add(new QuoteResult(1L, "CheapCo", 35, 400, 3.5,
+                "Feature1,Feature2", null, null, null, null));
 
-        QuoteResult r2 = new QuoteResult();
-        r2.setProviderId(2L);
-        r2.setProviderName("PremiumCo");
-        r2.setAnnualPrice(700);
-        r2.setMonthlyPrice(61.25);
-        r2.setRating(4.8);
-        r2.setFeatures("Feature1,Feature2,Feature3,Feature4,Feature5");
-        results.add(r2);
+        results.add(new QuoteResult(2L, "PremiumCo", 61.25, 700, 4.8,
+                "Feature1,Feature2,Feature3,Feature4,Feature5", null, null, null, null));
 
-        QuoteResult r3 = new QuoteResult();
-        r3.setProviderId(3L);
-        r3.setProviderName("MidCo");
-        r3.setAnnualPrice(550);
-        r3.setMonthlyPrice(48.13);
-        r3.setRating(4.0);
-        r3.setFeatures("Feature1,Feature2,Feature3");
-        results.add(r3);
+        results.add(new QuoteResult(3L, "MidCo", 48.13, 550, 4.0,
+                "Feature1,Feature2,Feature3", null, null, null, null));
 
         return results;
     }

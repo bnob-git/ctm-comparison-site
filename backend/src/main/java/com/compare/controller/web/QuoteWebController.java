@@ -39,7 +39,7 @@ public class QuoteWebController {
 
     @GetMapping("/quote")
     public String showQuoteForm(Model model) {
-        model.addAttribute("quoteRequest", new QuoteRequestDto());
+        model.addAttribute("quoteRequest", new QuoteRequestDto(0, 0, "", 0, 0, ""));
         return "quote-form";
     }
 

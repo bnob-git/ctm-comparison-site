@@ -38,29 +38,16 @@ class QuoteApiControllerTest {
 
     @Test
     void shouldReturnQuotesForValidRequest() throws Exception {
-        QuoteResult result = new QuoteResult();
-        result.setProviderId(1L);
-        result.setProviderName("TestProvider");
-        result.setAnnualPrice(500.0);
-        result.setMonthlyPrice(43.75);
-        result.setRating(4.5);
-        result.setFeatures("Feature1");
-        result.setCoverLevel("comprehensive");
-        result.setScore(0.8);
+        QuoteResult result = new QuoteResult(1L, "TestProvider", 43.75, 500.0, 4.5,
+                "Feature1", null, "comprehensive", 0.8, false, false, null, null);
 
         when(quoteMapper.toQuoteRequest(any())).thenReturn(
                 new QuoteRequest(30, 15000, "SW1A 1AA", 10000, 0, "comprehensive"));
         when(quoteService.getQuotes(any())).thenReturn(List.of(result));
 
-        QuoteResultDto.QuoteItemDto itemDto = new QuoteResultDto.QuoteItemDto();
-        itemDto.setProviderId(1L);
-        itemDto.setProviderName("TestProvider");
-        itemDto.setAnnualPrice(500.0);
-        itemDto.setMonthlyPrice(43.75);
-        itemDto.setRating(4.5);
-        itemDto.setFeatures("Feature1");
-        itemDto.setCoverLevel("comprehensive");
-        itemDto.setScore(0.8);
+        QuoteResultDto.QuoteItemDto itemDto = new QuoteResultDto.QuoteItemDto(
+                1L, "TestProvider", 43.75, 500.0, 4.5, "Feature1", null,
+                "comprehensive", 0.8, false, false, null, null);
         when(quoteMapper.toItemDto(any())).thenReturn(itemDto);
 
         String requestBody = """

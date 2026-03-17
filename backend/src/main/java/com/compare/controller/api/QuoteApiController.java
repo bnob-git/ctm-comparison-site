@@ -37,11 +37,12 @@ public class QuoteApiController {
     public ResponseEntity<QuoteResultDto> getQuotes(@Valid @RequestBody QuoteRequestDto dto) {
         List<QuoteResult> results = quoteService.getQuotes(quoteMapper.toQuoteRequest(dto));
 
-        QuoteResultDto response = new QuoteResultDto();
-        response.setQuoteId(UUID.randomUUID().toString().substring(0, 8));
-        response.setTotalResults(results.size());
-        response.setSortedBy("score");
-        response.setResults(results.stream().map(quoteMapper::toItemDto).collect(Collectors.toList()));
+        QuoteResultDto response = new QuoteResultDto(
+                UUID.randomUUID().toString().substring(0, 8),
+                results.stream().map(quoteMapper::toItemDto).collect(Collectors.toList()),
+                results.size(),
+                "score"
+        );
 
         return ResponseEntity.ok(response);
     }

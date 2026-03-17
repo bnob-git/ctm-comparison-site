@@ -53,17 +53,18 @@ public class DefaultPricingEngine implements PricingEngine {
 
             double monthlyPrice = Math.round((annualPrice / 12.0 * 1.05) * 100.0) / 100.0;
 
-            QuoteResult result = new QuoteResult();
-            result.setProviderId(provider.getId());
-            result.setProviderName(provider.getName());
-            result.setAnnualPrice(annualPrice);
-            result.setMonthlyPrice(monthlyPrice);
-            result.setRating(provider.getRating());
-            result.setFeatures(provider.getFeatures());
-            result.setExclusions(provider.getExclusions());
-            result.setCoverLevel(request.getCoverLevel());
-            result.setProviderLatitude(provider.getLatitude());
-            result.setProviderLongitude(provider.getLongitude());
+            QuoteResult result = new QuoteResult(
+                    provider.getId(),
+                    provider.getName(),
+                    monthlyPrice,
+                    annualPrice,
+                    provider.getRating(),
+                    provider.getFeatures(),
+                    provider.getExclusions(),
+                    request.getCoverLevel(),
+                    provider.getLatitude(),
+                    provider.getLongitude()
+            );
 
             log.debug("Provider {}: annual={}, monthly={}", provider.getName(), annualPrice, monthlyPrice);
             results.add(result);
@@ -103,11 +104,10 @@ public class DefaultPricingEngine implements PricingEngine {
     }
 
     private double getCoverMultiplier(Provider provider, String coverLevel) {
-        for (CoverageOption option : provider.getCoverageOptions()) {
-            if (option.getCoverLevel().equals(coverLevel)) {
-                return option.getCoverMultiplier();
-            }
-        }
-        return 0;
+        return provider.getCoverageOptions().stream()
+                .filter(option -> option.getCoverLevel().equals(coverLevel))
+                .mapToDouble(CoverageOption::getCoverMultiplier)
+                .findFirst()
+                .orElse(0);
     }
 }
