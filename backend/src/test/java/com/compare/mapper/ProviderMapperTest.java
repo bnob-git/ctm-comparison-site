@@ -7,7 +7,6 @@ import com.compare.dto.ProviderDto;
 import com.compare.dto.ProviderLocationDto;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -45,24 +44,24 @@ class ProviderMapperTest {
 
         ProviderDto dto = mapper.toDto(p);
 
-        assertEquals(1L, dto.getId());
-        assertEquals("TestProvider", dto.getName());
-        assertEquals(300.0, dto.getBaseRate());
-        assertEquals(1.0, dto.getRiskMultiplier());
-        assertEquals(40.0, dto.getFixedFee());
-        assertEquals(4.5, dto.getRating());
-        assertEquals("Feature1,Feature2", dto.getFeatures());
-        assertEquals("Excl1", dto.getExclusions());
-        assertEquals("Assume1", dto.getAssumptions());
-        assertEquals(51.5, dto.getLatitude());
-        assertEquals(-0.1, dto.getLongitude());
-        assertEquals(1, dto.getCoverageOptions().size());
+        assertEquals(1L, dto.id());
+        assertEquals("TestProvider", dto.name());
+        assertEquals(300.0, dto.baseRate());
+        assertEquals(1.0, dto.riskMultiplier());
+        assertEquals(40.0, dto.fixedFee());
+        assertEquals(4.5, dto.rating());
+        assertEquals("Feature1,Feature2", dto.features());
+        assertEquals("Excl1", dto.exclusions());
+        assertEquals("Assume1", dto.assumptions());
+        assertEquals(51.5, dto.latitude());
+        assertEquals(-0.1, dto.longitude());
+        assertEquals(1, dto.coverageOptions().size());
 
-        CoverageOptionDto coDto = dto.getCoverageOptions().get(0);
-        assertEquals(10L, coDto.getId());
-        assertEquals("comprehensive", coDto.getCoverLevel());
-        assertEquals(1.5, coDto.getCoverMultiplier());
-        assertEquals("Full cover", coDto.getDescription());
+        CoverageOptionDto coDto = dto.coverageOptions().get(0);
+        assertEquals(10L, coDto.id());
+        assertEquals("comprehensive", coDto.coverLevel());
+        assertEquals(1.5, coDto.coverMultiplier());
+        assertEquals("Full cover", coDto.description());
     }
 
     @Test
@@ -73,13 +72,13 @@ class ProviderMapperTest {
 
         ProviderDto dto = mapper.toDto(p);
 
-        assertEquals(1L, dto.getId());
-        assertEquals("Minimal", dto.getName());
-        assertNull(dto.getFeatures());
-        assertNull(dto.getLatitude());
-        assertNull(dto.getLongitude());
-        assertNotNull(dto.getCoverageOptions());
-        assertTrue(dto.getCoverageOptions().isEmpty());
+        assertEquals(1L, dto.id());
+        assertEquals("Minimal", dto.name());
+        assertNull(dto.features());
+        assertNull(dto.latitude());
+        assertNull(dto.longitude());
+        assertNotNull(dto.coverageOptions());
+        assertTrue(dto.coverageOptions().isEmpty());
     }
 
     @Test
@@ -91,8 +90,8 @@ class ProviderMapperTest {
         List<ProviderDto> dtos = mapper.toDtoList(providers);
 
         assertEquals(2, dtos.size());
-        assertEquals("A", dtos.get(0).getName());
-        assertEquals("B", dtos.get(1).getName());
+        assertEquals("A", dtos.get(0).name());
+        assertEquals("B", dtos.get(1).name());
     }
 
     @Test
@@ -106,9 +105,9 @@ class ProviderMapperTest {
         List<ProviderLocationDto> locations = mapper.toLocationDtoList(providers);
 
         assertEquals(1, locations.size());
-        assertEquals("WithCoords", locations.get(0).getName());
-        assertEquals(51.0, locations.get(0).getLatitude());
-        assertEquals(-0.1, locations.get(0).getLongitude());
+        assertEquals("WithCoords", locations.get(0).name());
+        assertEquals(51.0, locations.get(0).latitude());
+        assertEquals(-0.1, locations.get(0).longitude());
     }
 
     @Test
@@ -118,10 +117,10 @@ class ProviderMapperTest {
 
         ProviderLocationDto dto = mapper.toLocationDto(p);
 
-        assertEquals(5L, dto.getId());
-        assertEquals("MapProvider", dto.getName());
-        assertEquals(3.8, dto.getRating());
-        assertEquals(53.5, dto.getLatitude());
-        assertEquals(-2.2, dto.getLongitude());
+        assertEquals(5L, dto.id());
+        assertEquals("MapProvider", dto.name());
+        assertEquals(3.8, dto.rating());
+        assertEquals(53.5, dto.latitude());
+        assertEquals(-2.2, dto.longitude());
     }
 }

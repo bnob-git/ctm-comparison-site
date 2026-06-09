@@ -41,8 +41,8 @@ public class QuoteService {
         MDC.put("traceId", traceId);
 
         log.info("Processing quote request: driverAge={}, carValue={}, postcode={}, mileage={}, claims={}, cover={}",
-                request.getDriverAge(), request.getCarValue(), request.getPostcode(),
-                request.getAnnualMileage(), request.getClaimsInLastFiveYears(), request.getCoverLevel());
+                request.driverAge(), request.carValue(), request.postcode(),
+                request.annualMileage(), request.claimsInLastFiveYears(), request.coverLevel());
 
         List<Provider> providers = providerService.getAllProviders();
         log.info("Found {} providers", providers.size());

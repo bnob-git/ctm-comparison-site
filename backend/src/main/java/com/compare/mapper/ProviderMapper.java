@@ -17,24 +17,25 @@ public class ProviderMapper {
         if (provider == null) {
             return null;
         }
-        ProviderDto dto = new ProviderDto();
-        dto.setId(provider.getId());
-        dto.setName(provider.getName());
-        dto.setBaseRate(provider.getBaseRate());
-        dto.setRiskMultiplier(provider.getRiskMultiplier());
-        dto.setFixedFee(provider.getFixedFee());
-        dto.setRating(provider.getRating());
-        dto.setFeatures(provider.getFeatures());
-        dto.setExclusions(provider.getExclusions());
-        dto.setAssumptions(provider.getAssumptions());
-        dto.setLatitude(provider.getLatitude());
-        dto.setLongitude(provider.getLongitude());
-        if (provider.getCoverageOptions() != null) {
-            dto.setCoverageOptions(provider.getCoverageOptions().stream()
-                    .map(this::toCoverageOptionDto)
-                    .collect(Collectors.toList()));
-        }
-        return dto;
+        List<CoverageOptionDto> options = provider.getCoverageOptions() != null
+                ? provider.getCoverageOptions().stream()
+                        .map(this::toCoverageOptionDto)
+                        .collect(Collectors.toList())
+                : List.of();
+        return new ProviderDto(
+                provider.getId(),
+                provider.getName(),
+                provider.getBaseRate(),
+                provider.getRiskMultiplier(),
+                provider.getFixedFee(),
+                provider.getRating(),
+                provider.getFeatures(),
+                provider.getExclusions(),
+                provider.getAssumptions(),
+                provider.getLatitude(),
+                provider.getLongitude(),
+                options
+        );
     }
 
     public List<ProviderDto> toDtoList(List<Provider> providers) {
@@ -50,13 +51,13 @@ public class ProviderMapper {
         if (provider == null) {
             return null;
         }
-        ProviderLocationDto dto = new ProviderLocationDto();
-        dto.setId(provider.getId());
-        dto.setName(provider.getName());
-        dto.setRating(provider.getRating());
-        dto.setLatitude(provider.getLatitude());
-        dto.setLongitude(provider.getLongitude());
-        return dto;
+        return new ProviderLocationDto(
+                provider.getId(),
+                provider.getName(),
+                provider.getRating(),
+                provider.getLatitude(),
+                provider.getLongitude()
+        );
     }
 
     public List<ProviderLocationDto> toLocationDtoList(List<Provider> providers) {
@@ -73,11 +74,11 @@ public class ProviderMapper {
         if (option == null) {
             return null;
         }
-        CoverageOptionDto dto = new CoverageOptionDto();
-        dto.setId(option.getId());
-        dto.setCoverLevel(option.getCoverLevel());
-        dto.setCoverMultiplier(option.getCoverMultiplier());
-        dto.setDescription(option.getDescription());
-        return dto;
+        return new CoverageOptionDto(
+                option.getId(),
+                option.getCoverLevel(),
+                option.getCoverMultiplier(),
+                option.getDescription()
+        );
     }
 }

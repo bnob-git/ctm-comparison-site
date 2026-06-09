@@ -6,11 +6,14 @@ All providers, pricing, and data are **synthetic** — no real insurance product
 
 ## Tech Stack
 
-- **Backend:** Java 17, Spring Boot 3.2, Spring Data JPA, Thymeleaf
+- **Backend:** Java 21, Spring Boot 3.4, Spring Data JPA, Thymeleaf
 - **Database:** H2 (in-memory)
 - **UI:** Thymeleaf + Bootstrap 5 (CDN)
 - **API Docs:** SpringDoc OpenAPI (Swagger UI)
+- **Observability:** Spring Boot Actuator (health, info, metrics)
 - **Tests:** JUnit 5, MockMvc
+- **CI:** GitHub Actions
+- **Container:** Dockerfile (multi-stage build)
 
 ## Quick Start
 

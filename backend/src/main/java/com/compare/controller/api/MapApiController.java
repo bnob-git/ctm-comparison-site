@@ -52,7 +52,7 @@ public class MapApiController {
                 locations = locations.stream()
                         .filter(loc -> DistanceUtil.isWithinRadius(
                                 userLocation.latitude(), userLocation.longitude(),
-                                loc.getLatitude(), loc.getLongitude(), radius))
+                                loc.latitude(), loc.longitude(), radius))
                         .collect(Collectors.toList());
             }
         }

@@ -20,22 +20,22 @@ public class DefaultPricingEngine implements PricingEngine {
     @Override
     public List<QuoteResult> calculateQuotes(QuoteRequest request, List<Provider> providers) {
         log.info("Calculating quotes for driverAge={}, carValue={}, mileage={}, claims={}, cover={}",
-                request.getDriverAge(), request.getCarValue(), request.getAnnualMileage(),
-                request.getClaimsInLastFiveYears(), request.getCoverLevel());
+                request.driverAge(), request.carValue(), request.annualMileage(),
+                request.claimsInLastFiveYears(), request.coverLevel());
 
         List<QuoteResult> results = new ArrayList<>();
 
         for (Provider provider : providers) {
-            double coverMultiplier = getCoverMultiplier(provider, request.getCoverLevel());
+            double coverMultiplier = getCoverMultiplier(provider, request.coverLevel());
             if (coverMultiplier <= 0) {
-                log.debug("Provider {} does not offer cover level {}", provider.getName(), request.getCoverLevel());
+                log.debug("Provider {} does not offer cover level {}", provider.getName(), request.coverLevel());
                 continue;
             }
 
-            double ageFactor = calculateAgeFactor(request.getDriverAge());
-            double mileageFactor = calculateMileageFactor(request.getAnnualMileage());
-            double claimsFactor = calculateClaimsFactor(request.getClaimsInLastFiveYears());
-            double carValueFactor = calculateCarValueFactor(request.getCarValue());
+            double ageFactor = calculateAgeFactor(request.driverAge());
+            double mileageFactor = calculateMileageFactor(request.annualMileage());
+            double claimsFactor = calculateClaimsFactor(request.claimsInLastFiveYears());
+            double carValueFactor = calculateCarValueFactor(request.carValue());
 
             double annualPrice = provider.getBaseRate()
                     * ageFactor
@@ -47,7 +47,7 @@ public class DefaultPricingEngine implements PricingEngine {
                     + provider.getFixedFee();
 
             // Small deterministic noise based on provider ID and driver age
-            Random seededRandom = new Random(provider.getId() * 1000L + request.getDriverAge());
+            Random seededRandom = new Random(provider.getId() * 1000L + request.driverAge());
             double noise = 1.0 + (seededRandom.nextDouble() - 0.5) * 0.04; // +/- 2%
             annualPrice = Math.round(annualPrice * noise * 100.0) / 100.0;
 
@@ -61,7 +61,7 @@ public class DefaultPricingEngine implements PricingEngine {
             result.setRating(provider.getRating());
             result.setFeatures(provider.getFeatures());
             result.setExclusions(provider.getExclusions());
-            result.setCoverLevel(request.getCoverLevel());
+            result.setCoverLevel(request.coverLevel());
             result.setProviderLatitude(provider.getLatitude());
             result.setProviderLongitude(provider.getLongitude());
 
