@@ -24,12 +24,12 @@ class QuoteMapperTest {
 
         QuoteRequest request = mapper.toQuoteRequest(dto);
 
-        assertEquals(30, request.getDriverAge());
-        assertEquals(15000, request.getCarValue());
-        assertEquals("SW1A 1AA", request.getPostcode());
-        assertEquals(10000, request.getAnnualMileage());
-        assertEquals(1, request.getClaimsInLastFiveYears());
-        assertEquals("comprehensive", request.getCoverLevel());
+        assertEquals(30, request.driverAge());
+        assertEquals(15000, request.carValue());
+        assertEquals("SW1A 1AA", request.postcode());
+        assertEquals(10000, request.annualMileage());
+        assertEquals(1, request.claimsInLastFiveYears());
+        assertEquals("comprehensive", request.coverLevel());
     }
 
     @Test
@@ -51,19 +51,19 @@ class QuoteMapperTest {
 
         QuoteResultDto.QuoteItemDto item = mapper.toItemDto(r);
 
-        assertEquals(1L, item.getProviderId());
-        assertEquals("TestProvider", item.getProviderName());
-        assertEquals(43.75, item.getMonthlyPrice());
-        assertEquals(500.0, item.getAnnualPrice());
-        assertEquals(4.5, item.getRating());
-        assertEquals("Feature1", item.getFeatures());
-        assertEquals("Excl1", item.getExclusions());
-        assertEquals("comprehensive", item.getCoverLevel());
-        assertEquals(0.85, item.getScore());
-        assertTrue(item.isBestPrice());
-        assertFalse(item.isRecommended());
-        assertEquals(51.5, item.getLatitude());
-        assertEquals(-0.1, item.getLongitude());
+        assertEquals(1L, item.providerId());
+        assertEquals("TestProvider", item.providerName());
+        assertEquals(43.75, item.monthlyPrice());
+        assertEquals(500.0, item.annualPrice());
+        assertEquals(4.5, item.rating());
+        assertEquals("Feature1", item.features());
+        assertEquals("Excl1", item.exclusions());
+        assertEquals("comprehensive", item.coverLevel());
+        assertEquals(0.85, item.score());
+        assertTrue(item.bestPrice());
+        assertFalse(item.recommended());
+        assertEquals(51.5, item.latitude());
+        assertEquals(-0.1, item.longitude());
     }
 
     @Test
@@ -76,7 +76,7 @@ class QuoteMapperTest {
 
         QuoteResultDto.QuoteItemDto item = mapper.toItemDto(r);
 
-        assertNull(item.getLatitude());
-        assertNull(item.getLongitude());
+        assertNull(item.latitude());
+        assertNull(item.longitude());
     }
 }

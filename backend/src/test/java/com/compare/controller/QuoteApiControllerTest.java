@@ -52,15 +52,10 @@ class QuoteApiControllerTest {
                 new QuoteRequest(30, 15000, "SW1A 1AA", 10000, 0, "comprehensive"));
         when(quoteService.getQuotes(any())).thenReturn(List.of(result));
 
-        QuoteResultDto.QuoteItemDto itemDto = new QuoteResultDto.QuoteItemDto();
-        itemDto.setProviderId(1L);
-        itemDto.setProviderName("TestProvider");
-        itemDto.setAnnualPrice(500.0);
-        itemDto.setMonthlyPrice(43.75);
-        itemDto.setRating(4.5);
-        itemDto.setFeatures("Feature1");
-        itemDto.setCoverLevel("comprehensive");
-        itemDto.setScore(0.8);
+        var itemDto = new QuoteResultDto.QuoteItemDto(
+                1L, "TestProvider", 43.75, 500.0, 4.5,
+                "Feature1", null, "comprehensive", 0.8,
+                false, false, null, null);
         when(quoteMapper.toItemDto(any())).thenReturn(itemDto);
 
         String requestBody = """

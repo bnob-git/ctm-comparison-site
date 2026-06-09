@@ -4,6 +4,9 @@ server:
 spring:
   application:
     name: compare-insurance
+  threads:
+    virtual:
+      enabled: true
   datasource:
     url: jdbc:h2:mem:comparedb
     driver-class-name: org.h2.Driver
@@ -46,3 +49,23 @@ ranking:
   price-weight: 0.5
   rating-weight: 0.3
   feature-weight: 0.2
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: InsureCompare
+    version: 0.1.0-SNAPSHOT
+    description: Car insurance price comparison prototype
+    java-version: ${java.version}

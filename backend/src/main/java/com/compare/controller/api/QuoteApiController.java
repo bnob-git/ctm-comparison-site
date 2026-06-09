@@ -1,6 +1,5 @@
 package com.compare.controller.api;
 
-import com.compare.domain.QuoteResult;
 import com.compare.dto.QuoteRequestDto;
 import com.compare.dto.QuoteResultDto;
 import com.compare.mapper.QuoteMapper;
@@ -13,9 +12,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api")
@@ -35,13 +32,15 @@ public class QuoteApiController {
     @PostMapping("/quotes")
     @Operation(summary = "Get insurance quotes", description = "Submit quote request and receive ranked provider quotes")
     public ResponseEntity<QuoteResultDto> getQuotes(@Valid @RequestBody QuoteRequestDto dto) {
-        List<QuoteResult> results = quoteService.getQuotes(quoteMapper.toQuoteRequest(dto));
+        var results = quoteService.getQuotes(quoteMapper.toQuoteRequest(dto));
 
-        QuoteResultDto response = new QuoteResultDto();
-        response.setQuoteId(UUID.randomUUID().toString().substring(0, 8));
-        response.setTotalResults(results.size());
-        response.setSortedBy("score");
-        response.setResults(results.stream().map(quoteMapper::toItemDto).collect(Collectors.toList()));
+        var items = results.stream().map(quoteMapper::toItemDto).toList();
+        var response = new QuoteResultDto(
+                UUID.randomUUID().toString().substring(0, 8),
+                items,
+                items.size(),
+                "score"
+        );
 
         return ResponseEntity.ok(response);
     }

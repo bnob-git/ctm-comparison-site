@@ -25,8 +25,9 @@ Show success/error toasts on admin actions (feature flag toggle) instead of page
 
 ## Backend Improvements
 
-### 6. Convert DTOs to Java records — EASY
-Replace `QuoteRequestDto`, `QuoteResultDto`, and `QuoteResult` with Java `record` types.
+### 6. ~~Convert DTOs to Java records~~ — DONE
+~~Replace `QuoteRequestDto`, `QuoteResultDto`, and `QuoteResult` with Java `record` types.~~
+Converted `QuoteRequest`, `QuoteResultDto` + `QuoteItemDto`, `ProviderDto`, `ProviderLocationDto`, and `CoverageOptionDto` to Java records. `QuoteRequestDto` kept as class (Thymeleaf form binding). `QuoteResult` kept as class (mutated across services).
 
 ### 7. ~~Add global exception handler~~ — DONE
 ~~Create `@ControllerAdvice` with handlers for validation errors, 404s, and 500s.~~

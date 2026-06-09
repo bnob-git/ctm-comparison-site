@@ -2,17 +2,14 @@
 
 ## 1. Java Version Upgrades
 
-### Current: Java 17 + Spring Boot 3.2
-- **Java 21 upgrade:** Switch `<java.version>` to 21 in `pom.xml`. Benefit: virtual threads, pattern matching, record patterns.
-- **Spring Boot 3.3+:** Update parent version. Check for deprecations in `application.yml`.
-- **Records for DTOs:** Replace `QuoteRequestDto`, `QuoteResultDto`, and `QuoteResult` with Java records to eliminate boilerplate.
-
-### Steps
-1. Update `pom.xml` → `<java.version>21</java.version>`
-2. Update Spring Boot parent to latest 3.x
-3. Run `./mvnw test` to verify compatibility
-4. Convert DTOs to records incrementally
-5. Enable virtual threads: `spring.threads.virtual.enabled=true`
+### ~~Current: Java 17 + Spring Boot 3.2~~ → DONE: Java 21 + Spring Boot 3.4.1
+- ~~**Java 21 upgrade:** Switch `<java.version>` to 21 in `pom.xml`.~~ ✓
+- ~~**Spring Boot 3.4+:** Update parent version.~~ ✓ (3.4.1)
+- ~~**Records for DTOs:** Convert immutable types to Java records.~~ ✓
+- ~~**Virtual threads:** Enable `spring.threads.virtual.enabled=true`.~~ ✓
+- ~~**Actuator:** Add health, info, metrics endpoints.~~ ✓
+- ~~**Dockerfile:** Multi-stage build for containerization.~~ ✓
+- ~~**CI:** GitHub Actions workflow for build + test.~~ ✓
 
 ## 2. Frontend Migration to TypeScript/React
 
